@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import './App.css';
 
 function isAgentResponse(data: unknown): data is { response: string } {
   return (
@@ -19,6 +20,10 @@ export default function App() {
     if (!input.trim()) return;
 
     const userMessage = input;
+    const history = chatLog.slice(-20).map((message) => ({
+      role: message.role === 'agent' ? 'assistant' as const : 'user' as const,
+      content: message.text,
+    }));
     setChatLog((prev) => [...prev, { role: 'user', text: userMessage }]);
     setInput('');
     setLoading(true);
@@ -28,7 +33,7 @@ export default function App() {
       const response = await fetch(`${apiBaseUrl.replace(/\/$/, '')}/api/agent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMessage }),
+        body: JSON.stringify({ message: userMessage, history }),
       });
 
       if (!response.ok) {
@@ -50,32 +55,31 @@ export default function App() {
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '50px auto', padding: '20px', fontFamily: 'sans-serif' }}>
+    <div className="chat-app">
       <h2>🤖 Min AI-Agent</h2>
       
-      <div style={{ border: '1px solid #ccc', borderRadius: '8px', padding: '15px', height: '400px', overflowY: 'auto', marginBottom: '20px', backgroundColor: '#f9f9f9' }}>
-        {chatLog.length === 0 && <p style={{ color: '#888', textAlign: 'center' }}>Skriv något för att starta konversationen...</p>}
+      <div className="chat-log">
+        {chatLog.length === 0 && <p className="chat-empty">Skriv något för att starta konversationen...</p>}
         {chatLog.map((msg, index) => (
-          <div key={index} style={{ textAlign: msg.role === 'user' ? 'right' : 'left', margin: '10px 0' }}>
-            <span style={{ display: 'inline-block', padding: '10px', borderRadius: '12px', backgroundColor: msg.role === 'user' ? '#0070f3' : '#e5e5ea', color: msg.role === 'user' ? '#fff' : '#000', maxWidth: '80%' }}>
+          <div key={index} className={`chat-message chat-message-${msg.role}`}>
+            <span className={`chat-bubble chat-bubble-${msg.role}`}>
               <strong>{msg.role === 'user' ? 'Du: ' : 'Chattis: '}</strong>
               {msg.text}
             </span>
           </div>
         ))}
-        {loading && <p style={{ color: '#888', fontStyle: 'italic' }}>Chattis tänker...</p>}
+        {loading && <p className="chat-loading">Chattis tänker...</p>}
       </div>
 
-      <form onSubmit={handleSend} style={{ display: 'flex', gap: '10px' }}>
+      <form className="chat-form" onSubmit={handleSend}>
         <input 
           type="text" 
           value={input} 
           onChange={(e) => setInput(e.target.value)} 
           placeholder="Ställ en fråga till din chattis..." 
           disabled={loading}
-          style={{ flexGrow: 1, padding: '10px', borderRadius: '4px', border: '1px solid #ccc' }}
         />
-        <button type="submit" disabled={loading} style={{ padding: '10px 20px', backgroundColor: '#0070f3', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+        <button type="submit" disabled={loading}>
           Skicka
         </button>
       </form>

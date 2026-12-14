@@ -63,6 +63,12 @@ Backend läser `.env` från projektroten:
 
 Frontend läser `VITE_API_BASE_URL` från `frontend/.env`. Lägg aldrig hemligheter i frontendens miljövariabler; `VITE_`-värden bäddas in i klientkoden.
 
+## Applikationsbegränsningar
+
+- Konversationshistoriken är begränsad till 20 meddelanden i backend.
+- AI-anrop har en timeout på 30 sekunder.
+- `/api/agent` tillåter högst 10 anrop per minut och IP-adress.
+
 ## Kvalitetskontroller
 
 Kör från projektroten:
