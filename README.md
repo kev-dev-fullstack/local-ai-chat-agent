@@ -83,10 +83,3 @@ frontend/      React-, TypeScript- och Vite-applikation
 
 Standardinställningarna är för lokal utveckling. Ange endast betrodda origins i `CORS_ORIGINS` vid driftsättning, och lägg aldrig riktiga nycklar eller `.env`-filer i Git. En publik driftsättning behöver dessutom autentisering, begränsning av anrop och TLS.
 
-## Checklista före publicering
-
-- [ ] Kontrollera att `.env` och andra hemligheter inte ingår i committen.
-- [ ] Kör frontendens lint, build och backend-tester lokalt.
-- [ ] Välj och lägg till en licens om du vill att andra ska få använda eller distribuera koden.
-- [ ] Beskriv projektets syfte, funktioner och begränsningar i GitHub-repositoryts beskrivning.
-- [ ] Granska CORS-inställningar och lägg till skydd mot missbruk innan publik driftsättning.
