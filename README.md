@@ -1,10 +1,9 @@
-<img width="1804" height="1520" alt="image" src="https://github.com/user-attachments/assets/9ee15d42-ac6e-46dc-aed8-f036663ca3c8" />
-
-
-
 # AI Agent
 
 En liten webbchatt med React/TypeScript i frontend och FastAPI i backend. Backend anropar en OpenAI-kompatibel API, konfigurerad för Ollama som standard.
+
+<img width="1804" height="1520" alt="image" src="https://github.com/user-attachments/assets/9ee15d42-ac6e-46dc-aed8-f036663ca3c8" />
+
 
 ## Krav
 
