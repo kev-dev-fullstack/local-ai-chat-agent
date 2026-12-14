@@ -10,7 +10,13 @@ En liten webbchatt med React/TypeScript i frontend och FastAPI i backend. Backen
 
 ## Kom igång
 
-1. Starta Ollama och hämta modellen:
+1. Starta Ollama i ett terminalfönster och hämta modellen:
+
+   ```bash
+   ollama serve
+   ```
+
+   I ett annat terminalfönster hämtar du modellen:
 
    ```bash
    ollama pull llama3.1
